@@ -1,26 +1,125 @@
 @import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-navy: #07111f;
+  --bg-navy-secondary: #101d30;
+  --bg-surface: #15253d;
+  --accent-ice: #56c8f5;
+  --accent-critical: #ff4d5a;
+  --accent-warning: #ffb547;
+  --accent-success: #35c98a;
+  --text-light: #f5f8fc;
+  --text-muted: #93a4b8;
+  --border-subtle: rgba(86, 200, 245, 0.16);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-navy);
+  --color-foreground: var(--text-light);
+  --color-navy: #07111f;
+  --color-navy-secondary: #101d30;
+  --color-navy-surface: #15253d;
+  --color-ice: #56c8f5;
+  --color-critical: #ff4d5a;
+  --color-warning: #ffb547;
+  --color-success: #35c98a;
+  --color-muted: #93a4b8;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: #07111f;
+  color: #f5f8fc;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* Subtle glass card utility */
+.frost-card {
+  background: linear-gradient(145deg, rgba(16, 29, 48, 0.92), rgba(11, 21, 36, 0.96));
+  border: 1px solid rgba(86, 200, 245, 0.16);
+  box-shadow: 0 10px 30px -12px rgba(2, 8, 18, 0.7);
+}
+
+.frost-card-elevated {
+  background: linear-gradient(145deg, rgba(21, 37, 61, 0.94), rgba(13, 24, 42, 0.98));
+  border: 1px solid rgba(86, 200, 245, 0.24);
+  box-shadow: 0 14px 36px -12px rgba(2, 8, 18, 0.85);
+}
+
+/* Subtle snow particles */
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10vh) translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(105vh) translateX(24px);
+    opacity: 0;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.snowflake {
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    animation: none !important;
+    opacity: 0.2 !important;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #07111f;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e3352;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2c4a75;
+}
+
+/* Leaflet dark overrides */
+.leaflet-container {
+  background: #0b1729 !important;
+  font-family: inherit;
+}
+.leaflet-popup-content-wrapper {
+  background: #101d30 !important;
+  color: #f5f8fc !important;
+  border: 1px solid rgba(86, 200, 245, 0.3) !important;
+  border-radius: 10px !important;
+}
+.leaflet-popup-tip {
+  background: #101d30 !important;
+}
+.leaflet-control-attribution {
+  background: rgba(7, 17, 31, 0.8) !important;
+  color: #93a4b8 !important;
+  font-size: 10px !important;
+}
+.leaflet-control-attribution a {
+  color: #56c8f5 !important;
 }
